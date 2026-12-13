@@ -1,0 +1,10 @@
+.DS_Store
+.idea/
+.venv/
+.pytest_cache/
+__pycache__/
+*.py[cod]
+/server/accounts.*
+/static-analysis-report.md
+/Task6.zip
+/Task 6.pdf

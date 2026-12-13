@@ -1,0 +1,24 @@
+{
+  "results": [
+    {
+      "code": "1 import base64\n2 import pickle\n3 from io import BytesIO\n",
+      "col_offset": 0,
+      "end_col_offset": 13,
+      "filename": "src/ru/hse/OperationResponse.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 502,
+        "link": "https://cwe.mitre.org/data/definitions/502.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Consider possible security implications associated with pickle module.",
+      "line_number": 2,
+      "line_range": [
+        2
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/blacklists/blacklist_imports.html#b403-import-pickle",
+      "test_id": "B403",
+      "test_name": "blacklist"
+    }
+  ]
+}
