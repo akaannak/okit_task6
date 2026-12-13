@@ -1,23 +1,30 @@
 import os
 import time
-import socket
-import pytest
-from subprocess import PIPE, STDOUT, Popen, TimeoutExpired
 from pathlib import Path
+from subprocess import PIPE, STDOUT, Popen, TimeoutExpired
 from uuid import uuid4
+
+import pytest
 
 from ru.hse.client.Client import Client
 
 
-def _wait_port(host: str, port: int, timeout_s: float = 10.0) -> None:
+LOCAL_SERVER_URL = "http://localhost:7000"
+
+
+def _wait_for_server(process: Popen, log_path: Path, timeout_s: float = 12.0) -> None:
     deadline = time.monotonic() + timeout_s
-    while time.monotonic() < deadline:
-        try:
-            with socket.create_connection((host, port), timeout=0.3):
-                return
-        except OSError:
-            time.sleep(0.1)
-    raise RuntimeError(f"Server did not start on {host}:{port} within {timeout_s}s")
+    ready_line = f"Server is running on {LOCAL_SERVER_URL}"
+    while process.poll() is None and time.monotonic() < deadline:
+        if (
+            ready_line
+            in log_path.read_text(encoding="utf-8", errors="replace").splitlines()
+        ):
+            return
+        time.sleep(0.1)
+
+    log = log_path.read_text(encoding="utf-8", errors="replace")
+    raise RuntimeError(f"Server did not become ready at {LOCAL_SERVER_URL}\n{log}")
 
 
 class TestServerClientSystem:
@@ -43,12 +50,7 @@ class TestServerClientSystem:
                 text=True,
             )
             try:
-                try:
-                    _wait_port("127.0.0.1", 7000, timeout_s=12)
-                except RuntimeError as error:
-                    raise RuntimeError(
-                        f"{error}\n{log_path.read_text(errors='replace')}"
-                    ) from error
+                _wait_for_server(process, log_path)
                 yield "local-server"
             finally:
                 try:
@@ -62,7 +64,7 @@ class TestServerClientSystem:
                         process.wait()
 
     def setup_method(self):
-        self.client = Client(os.getenv("SERVER_URL", "http://localhost:7000"), None)
+        self.client = Client(os.getenv("SERVER_URL", LOCAL_SERVER_URL), None)
 
     def test_client_register_success(self):
         login = f"register_{uuid4().hex}"
