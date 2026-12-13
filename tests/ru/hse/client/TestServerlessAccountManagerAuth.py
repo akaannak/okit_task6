@@ -17,7 +17,6 @@ class TestServerlessAccountManagerAuth:
     def test_login_success(self):
         correct_login = "user"
         correct_password = "somePassword"
-        encoded_password = AccountManager.get_encoded_password(correct_password)
         correct_session = 1
 
         self.auth_source.login.return_value = OperationResponse(
@@ -37,11 +36,6 @@ class TestServerlessAccountManagerAuth:
     def test_call_login_invalid_credentials(self):
         correct_login = "user"
         incorrect_password = "wrongPassword"
-        encodedIncorrect = (
-            AccountManager.get_encoded_password(incorrect_password)
-            if hasattr(AccountManager, "get_encoded_password")
-            else ""
-        )
 
         self.auth_source.login.return_value = OperationResponse(
             OperationResponse.NO_USER_INCORRECT_PASSWORD, None
@@ -80,7 +74,6 @@ class TestServerlessAccountManagerAuth:
     def test_call_login_already_logged_remote(self):
         correct_login = "user"
         incorrect_password = "somePassword"
-        encodedIncorrect = "mocked_encoded"
         correct_session = 1
 
         self.auth_source.login.return_value = OperationResponse(
@@ -110,7 +103,6 @@ class TestServerlessAccountManagerAuth:
     def test_call_login_already_logged_local(self):
         correct_login = "user"
         incorrect_password = "somePassword"
-        encodedIncorrect = "mocked_encoded"
         correct_session = 1
 
         self.auth_source.login.side_effect = [
@@ -144,7 +136,6 @@ class TestServerlessAccountManagerAuth:
     def test_logout_success(self):
         correct_login = "user"
         correct_password = "somePassword"
-        encoded_password = AccountManager.get_encoded_password(correct_password)
         correct_session = 1
 
         self.auth_source.login.return_value = OperationResponse(
@@ -169,7 +160,6 @@ class TestServerlessAccountManagerAuth:
     def test_logout_not_logged_remote(self):
         correct_login = "user"
         correct_password = "somePassword"
-        encoded_password = AccountManager.get_encoded_password(correct_password)
         correct_session = 1
 
         self.auth_source.login.return_value = OperationResponse(
@@ -204,7 +194,6 @@ class TestServerlessAccountManagerAuth:
     def test_logout_not_logged_local(self):
         correct_login = "user"
         correct_password = "somePassword"
-        encoded_password = AccountManager.get_encoded_password(correct_password)
         correct_session = 1
 
         self.auth_source.login.return_value = OperationResponse(
@@ -238,9 +227,6 @@ class TestServerlessAccountManagerAuth:
         ), "Response code is not NOT LOGGED for logout call with no account in cache"
 
     def test_account_manager_init_null_argument_first(self):
-        manager = None
-        data_source = "some_data_source"
-
         with pytest.raises(OperationException) as excinfo:
             AccountManager(None, self.data_source)
 
@@ -366,7 +352,6 @@ class TestServerlessAccountManagerAuth:
     def test_logout_incorrect_session(self):
         correct_login = "user"
         correct_password = "somePassword"
-        encoded_password = AccountManager.get_encoded_password(correct_password)
         correct_session = 1
         incorrect_session = 9
         delta_correct_deposit = 100.0

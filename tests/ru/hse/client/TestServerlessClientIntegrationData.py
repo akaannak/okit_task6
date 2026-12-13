@@ -3,7 +3,6 @@ from unittest import mock
 
 from ru.hse.OperationException import OperationException
 from ru.hse.client.Client import Client
-from ru.hse.client.AccountManager import AccountManager
 from ru.hse.IAccountDataSource import IAccountDataSource
 from ru.hse.IAuthorizationSource import IAuthorizationSource
 from ru.hse.OperationResponse import OperationResponse
@@ -17,7 +16,6 @@ class TestServerlessClientIntegrationData:
     def test_client_get_balance_correct_success(self):
         correct_login = "someLogin"
         correct_password = "somePassword"
-        encoded_password = AccountManager.get_encoded_password(correct_password)
         session_id = 1
         start_balance = 0.0
 
@@ -38,7 +36,6 @@ class TestServerlessClientIntegrationData:
     def test_client_get_balance_local_not_logged_exceptions(self):
         correct_login = "someLogin"
         correct_password = "somePassword"
-        encoded_password = AccountManager.get_encoded_password(correct_password)
         session_id = 1
         start_balance = 0.0
 
@@ -82,7 +79,6 @@ class TestServerlessClientIntegrationData:
     def test_client_get_balance_exceptions(self, exception_code):
         correct_login = "someLogin"
         correct_password = "somePassword"
-        encoded_password = AccountManager.get_encoded_password(correct_password)
         session_id = 1
         start_balance = 0.0
 
@@ -115,7 +111,6 @@ class TestServerlessClientIntegrationData:
     def test_client_deposit_correct_success(self):
         correct_login = "someLogin"
         correct_password = "somePassword"
-        encoded_password = AccountManager.get_encoded_password(correct_password)
         session_id = 1
         delta_correct_deposit = 100.0
 
@@ -138,7 +133,6 @@ class TestServerlessClientIntegrationData:
     def test_client_deposit_correct_get_balance_test_success(self):
         correct_login = "someLogin"
         correct_password = "somePassword"
-        encoded_password = AccountManager.get_encoded_password(correct_password)
         session_id = 1
         delta_correct_deposit = 100.0
 
@@ -165,7 +159,6 @@ class TestServerlessClientIntegrationData:
     def test_client_deposit_local_not_logged_exception(self):
         correct_login = "someLogin"
         correct_password = "somePassword"
-        encoded_password = AccountManager.get_encoded_password(correct_password)
         session_id = 1
         start_balance = 0.0
         delta_correct_deposit = 100.0
@@ -202,7 +195,6 @@ class TestServerlessClientIntegrationData:
     def test_client_deposit_not_logged_exception_get_balance(self):
         correct_login = "someLogin"
         correct_password = "somePassword"
-        encoded_password = AccountManager.get_encoded_password(correct_password)
         session_id = 1
         start_balance = 0.0
         delta_correct_deposit = 100.0
@@ -251,7 +243,6 @@ class TestServerlessClientIntegrationData:
     def test_client_deposit_exceptions(self, exception_code):
         correct_login = "someLogin"
         correct_password = "somePassword"
-        encoded_password = AccountManager.get_encoded_password(correct_password)
         session_id = 1
         delta_correct_deposit = 100.0
 
@@ -284,7 +275,6 @@ class TestServerlessClientIntegrationData:
     def test_client_deposit_exceptions_get_balance(self, exception_code):
         correct_login = "someLogin"
         correct_password = "somePassword"
-        encoded_password = AccountManager.get_encoded_password(correct_password)
         session_id = 1
         start_balance = 0.0
         delta_correct_deposit = 100.0
@@ -377,7 +367,6 @@ class TestServerlessClientIntegrationData:
     def test_withdraw_correct_balance_success(self):
         correct_login = "someLogin"
         correct_password = "somePassword"
-        encoded_password = AccountManager.get_encoded_password(correct_password)
         session_id = 1
         start_balance = 0.0
         delta_withdraw = 100.0
@@ -410,7 +399,6 @@ class TestServerlessClientIntegrationData:
     def test_withdraw_not_logged_exception(self):
         correct_login = "someLogin"
         correct_password = "somePassword"
-        encoded_password = AccountManager.get_encoded_password(correct_password)
         session_id = 1
         delta_withdraw = 100.0
 
@@ -444,7 +432,6 @@ class TestServerlessClientIntegrationData:
     def test_withdraw_not_logged_get_balance(self):
         correct_login = "someLogin"
         correct_password = "somePassword"
-        encoded_password = AccountManager.get_encoded_password(correct_password)
         session_id = 1
         start_balance = 0.0
         delta_withdraw = 100.0
@@ -491,7 +478,6 @@ class TestServerlessClientIntegrationData:
     def test_client_withdraw_exceptions(self, exception_code):
         correct_login = "someLogin"
         correct_password = "somePassword"
-        encoded_password = AccountManager.get_encoded_password(correct_password)
         session_id = 1
         start_balance = 0.0
         delta_correct_withdraw = 100.0
@@ -528,7 +514,6 @@ class TestServerlessClientIntegrationData:
     def test_client_withdraw_exceptions_get_balance(self, exception_code):
         correct_login = "someLogin"
         correct_password = "somePassword"
-        encoded_password = AccountManager.get_encoded_password(correct_password)
         session_id = 1
         start_balance = 0.0
         delta_correct_withdraw = 100.0
